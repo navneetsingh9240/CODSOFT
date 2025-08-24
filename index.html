@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #3a6186, #89253e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .calculator input {
+            width: 100%;
+            height: 70px;
+            border: none;
+            outline: none;
+            background: #111;
+            border-radius: 12px;
+            font-size: 2rem;
+            color: #fff;
+            text-align: right;
+            padding-right: 15px;
+            margin-bottom: 15px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            flex: 1;
+            margin: 5px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: #333;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: inset -2px -2px 6px rgba(0, 0, 0, 0.5),
+                inset 2px 2px 6px rgba(255, 255, 255, 0.1);
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .operator {
+            background: #ff9f0a;
+            color: #fff;
+        }
+
+        .operator:hover {
+            background: #e68900;
+        }
+
+        .equalBtn {
+            background: #0abde3;
+            color: #fff;
+        }
+
+        .equalBtn:hover {
+            background: #0097b2;
+        }
+
+        /* Mobile Friendly */
+        @media screen and (max-width: 480px) {
+            .calculator {
+                max-width: 95%;
+                padding: 15px;
+            }
+
+            button {
+                height: 50px;
+                font-size: 1rem;
+                margin: 4px;
+            }
+
+            .calculator input {
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <input type="text" id="input-box" placeholder="0" readonly>
+
+        <div class="row">
+            <button class="btn">AC</button>
+            <button class="btn">DEL</button>
+            <button class="btn">%</button>
+            <button class="btn operator">/</button>
+        </div>
+        <div class="row">
+            <button class="btn">7</button>
+            <button class="btn">8</button>
+            <button class="btn">9</button>
+            <button class="btn operator">*</button>
+        </div>
+        <div class="row">
+            <button class="btn">4</button>
+            <button class="btn">5</button>
+            <button class="btn">6</button>
+            <button class="btn operator">-</button>
+        </div>
+        <div class="row">
+            <button class="btn">1</button>
+            <button class="btn">2</button>
+            <button class="btn">3</button>
+            <button class="btn operator">+</button>
+        </div>
+        <div class="row">
+            <button class="btn">00</button>
+            <button class="btn">0</button>
+            <button class="btn">.</button>
+            <button class="btn equalBtn">=</button>
+        </div>
+    </div>
+
+    <script>
+        let input = document.getElementById("input-box");
+        let buttons = document.querySelectorAll(".btn");
+
+        let string = "";
+        let arr = Array.from(buttons);
+
+        arr.forEach(button => {
+            button.addEventListener("click", (e) => {
+                let btnText = e.target.innerHTML;
+
+                if (btnText === "=") {
+                    try {
+                        string = eval(string).toString();
+                        input.value = string;
+                    } catch {
+                        input.value = "Error";
+                        string = "";
+                    }
+                }
+                else if (btnText === "AC") {
+                    string = "";
+                    input.value = string;
+                }
+                else if (btnText === "DEL") {
+                    string = string.slice(0, -1);
+                    input.value = string;
+                }
+                else {
+                    string += btnText;
+                    input.value = string;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
